@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>将棋トリビアの仲間たち</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<meta name="description" content="将棋トリビアは、対局を最初から最後まで、静かに・見やすく楽しむための将棋チャンネルです。チャンネルの紹介と、スタッフの紹介ページ。">
+<meta property="og:title" content="将棋トリビアの仲間たち">
+<meta property="og:description" content="将棋トリビアは、対局を最初から最後まで、静かに・見やすく楽しむための将棋チャンネルです。チャンネルの紹介と、スタッフの紹介ページ。">
+<meta property="og:type" content="website">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}</style>
+<style>
+/* レイアウトの考え：対局室。上に看板（チャンネル名）、まん中に「番組表」、下に駒台にならんだ駒＝スタッフ。1人1枚の駒が主役 */
+:root{
+  --ground:#f3f7f1;        /* 畳のうすい緑 */
+  --panel:#ffffff;
+  --ink:#16261d;           /* 墨。緑によせた黒 */
+  --ink-soft:#4d6156;
+  --line:#cfdccf;
+  --board:#e9b949;         /* 盤と駒の木の色 */
+  --board-deep:#c98f1e;
+  --felt:#0f3d2e;          /* 対局室の深い緑（配信の画面の色） */
+  --felt-ink:#f6fff8;
+  --sun:#ffe14d;           /* 配信の黄色 */
+  --shu:#d0261b;           /* 成り駒の朱 */
+  --display:"Dela Gothic One","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0c1f18; --panel:#13291f; --ink:#eef7f0; --ink-soft:#a9c2b3; --line:#27473a;
+    --board:#e9b949; --board-deep:#b98114; --felt:#081812; --felt-ink:#f6fff8; --sun:#ffe14d; --shu:#ff5a4a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0c1f18; --panel:#13291f; --ink:#eef7f0; --ink-soft:#a9c2b3; --line:#27473a;
+  --board:#e9b949; --board-deep:#b98114; --felt:#081812; --felt-ink:#f6fff8; --sun:#ffe14d; --shu:#ff5a4a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-weight:500;font-size:17px;line-height:1.75}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3,p{margin:0}
+
+/* 看板 */
+.hero{background:var(--felt);color:var(--felt-ink);margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.6rem);padding-bottom:2.8rem;
+  background-image:linear-gradient(transparent 0 calc(100% - 10px), var(--board) 0), repeating-linear-gradient(90deg, transparent 0 79px, rgba(255,255,255,.05) 79px 80px)}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 2.5rem}
+.hero .txt{flex:1 1 420px;min-width:0}
+.tag{display:inline-block;background:var(--sun);color:#16261d;font-weight:900;font-size:.95rem;padding:.15rem .9rem;border-radius:999px;letter-spacing:.06em}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem, 7vw, 4.2rem);line-height:1.15;margin-top:.7rem;text-wrap:balance}
+.hero h1 b{font-weight:400;color:var(--sun)}
+.hero p{margin-top:.9rem;max-width:34em;font-size:1.05rem;color:var(--felt-ink)}
+.hero .mascot{flex:0 0 auto;width:min(220px, 46vw);margin-inline:auto}
+.btn{display:inline-block;margin-top:1.3rem;background:var(--shu);color:#fff;font-weight:900;text-decoration:none;padding:.7rem 1.5rem;border-radius:12px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* 番組表 */
+section{padding-block:3rem}
+.lead{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;margin-bottom:1.4rem}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem, 4.4vw, 2.3rem);line-height:1.25}
+.lead span{color:var(--ink-soft);font-weight:700}
+.menu{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px;list-style:none;margin:0;padding:0}
+.menu li{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;min-width:0}
+.menu h3{font-size:1.15rem;font-weight:900;display:flex;align-items:center;gap:.5rem}
+.menu h3 i{font-style:normal;font-family:var(--body);font-weight:900;background:var(--board);color:#16261d;width:2.1rem;height:2.1rem;display:grid;place-items:center;border-radius:7px 7px 3px 3px;font-size:1.2rem;line-height:1;flex:0 0 auto}
+.menu p{margin-top:.4rem;color:var(--ink-soft);font-size:.98rem}
+
+/* 駒台＝スタッフ */
+.staff{background:var(--felt);color:var(--felt-ink)}
+.staff .lead span{color:var(--felt-ink);opacity:.8}
+.staff h2{color:var(--sun)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit, minmax(228px, 1fr));gap:16px;list-style:none;margin:0;padding:0}
+.card{background:var(--panel);color:var(--ink);border-radius:20px;padding:1.1rem 1.1rem 1.3rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.25rem;min-width:0;border-bottom:8px solid var(--board)}
+.card svg{width:128px;height:auto}
+.card .role{background:var(--ink);color:var(--ground);font-weight:900;font-size:.82rem;padding:.05rem .7rem;border-radius:999px;letter-spacing:.04em}
+.card h3{font-family:var(--display);font-weight:400;font-size:1.55rem;line-height:1.2;margin-top:.25rem;overflow-wrap:anywhere}
+.card p{font-size:.98rem;line-height:1.65;color:var(--ink-soft);min-width:0;text-align:left}
+.card .rank{display:inline-block;margin-top:.45rem;font-weight:900;font-size:.85rem;color:var(--shu);border:2px solid var(--shu);border-radius:8px;padding:0 .5rem}
+.card:hover svg .bob{animation:nod .5s ease-in-out}
+@keyframes nod{50%{transform:translateY(4px) rotate(-3deg)}}
+@media (prefers-reduced-motion: reduce){.card:hover svg .bob{animation:none}.btn:hover{transform:none}}
+
+.team{margin-top:1.6rem;border:2px dashed rgba(255,255,255,.45);border-radius:18px;padding:1rem 1.2rem;font-weight:700;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+.team b{font-family:var(--display);font-weight:400;color:var(--sun);font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.chips li{background:rgba(255,255,255,.12);border-radius:999px;padding:.1rem .9rem}
+
+footer{padding-block:2.4rem 3rem;text-align:center;color:var(--ink-soft)}
+footer strong{display:block;font-family:var(--display);font-weight:400;color:var(--ink);font-size:1.3rem;margin-bottom:.3rem}
+footer a{color:var(--shu);font-weight:900}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="tag">日本一静かでみやすい将棋ライブ</span>
+      <h1>将棋トリビアの<br><b>仲間たち</b></h1>
+      <p>将棋トリビアは、対局を最初から最後まで、静かに・見やすく楽しむための将棋チャンネルです。盤面のとなりに、形勢・AI最善手・読み筋をならべてお届けしています。</p>
+      <a class="btn" href="https://www.youtube.com/channel/UC-31wYG79S_HcyB3a2wkN2A?sub_confirmation=1">チャンネルを見にいく</a>
+    </div>
+    <div class="mascot" id="mascot" role="img" aria-label="マスコットのトリビアくん。頭に赤い「と」の字がある将棋の駒"></div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="lead"><h2>こんなことをやっています</h2><span>ライブも動画も、ぜんぶ将棋。</span></div>
+    <ul class="menu">
+      <li><h3><i>中</i>将棋ライブ</h3><p>公式戦の日は、朝から決着まで。盤面・形勢・AI最善手を1つの画面で。</p></li>
+      <li><h3><i>名</i>名局の再現ライブ</h3><p>「藤井聡太 全局ライブ」など、過去の名局を最新のAI分析つきでふり返ります。</p></li>
+      <li><h3><i>人</i>棋士紹介・解説動画</h3><p>棋士の歩みや、話題の一局を、じっくり知りたい人へ。</p></li>
+      <li><h3><i>短</i>ショート動画</h3><p>1分で楽しめる将棋の小ネタ。スキマ時間にどうぞ。</p></li>
+      <li><h3><i>詰</i>詰将棋・次の一手</h3><p>毎日すこしずつ強くなる学習動画。初段をめざす人の味方です。</p></li>
+      <li><h3><i>道</i>オーテ！将棋道場</h3><p>初段を超えるためのオンライン将棋道場。チャンネルの仲間が運営しています。</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="staff">
+  <div class="wrap">
+    <div class="lead"><h2>スタッフ紹介</h2><span>1人1枚、駒になりました。</span></div>
+    <ul class="cards" id="cards"></ul>
+    <div class="team">
+      <b>ほかにも</b>
+      <ul class="chips"><li>技術チーム</li><li>デザインチーム</li><li>and more</li></ul>
+      <span>みんなで将棋チャンネルを盛り上げています。</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>将棋トリビアとオーテ将棋道場</strong>
+    コメントはいつでも大歓迎です。<a href="https://www.youtube.com/channel/UC-31wYG79S_HcyB3a2wkN2A?sub_confirmation=1">チャンネル登録はこちら</a>
+  </div>
+</footer>
+
+<script>
+// スタッフは1人1枚の駒。色・頭の字・小物だけを変えて、同じ型から描く
+var STAFF = [
+  {name:"トリビア", role:"将棋トリビアの主", kanji:"主", wood:"#e9b949", edge:"#b98114", ink:"#d0261b", prop:"glasses",
+   text:"こどもが将棋を始めたのをきっかけに、将棋を再開。振り飛車党。", rank:"アマチュア初段"},
+  {name:"スグル", role:"画面デザイン", kanji:"描", wood:"#9fd3ff", edge:"#4f93cf", ink:"#12324f", prop:"beret",
+   text:"配信の画面デザインなどを担当。本職はデザイナーで、将棋などのボードゲーム好き。将棋は下手の横好き。配信も手伝うらしい。"},
+  {name:"ミルク", role:"ボイス", kanji:"声", wood:"#fff6e6", edge:"#e3c9a0", ink:"#c2457a", prop:"headphones",
+   text:"配信と動画の声を担当。プロのナレーターで、いろいろと詳細は秘密。将棋は勉強中。"},
+  {name:"シンセイ", role:"動画班", kanji:"映", wood:"#c9f0c1", edge:"#6fb35f", ink:"#1f4d1a", prop:"clapper",
+   text:"棋士紹介動画などを作っている動画編集者。本業は……秘密。"},
+  {name:"ショート動画の天才X", role:"ショート動画", kanji:"Ｘ", wood:"#3a3f4d", edge:"#191c24", ink:"#ffe14d", prop:"shades", dark:true,
+   text:"将棋トリビアのショート動画担当。天才的なショート動画職人。正体は不明。"},
+  {name:"リョウ", role:"学習動画", kanji:"詰", wood:"#ffc9a8", edge:"#e0875a", ink:"#7a2408", prop:"hachimaki",
+   text:"詰将棋などの学習動画を作成。初段を目指すオンライン将棋道場オーテ！の共同代表。", rank:"アマチュア三段"},
+  {name:"中司", role:"先生", kanji:"師", wood:"#d9c7f5", edge:"#9478cf", ink:"#3b2470", prop:"fan",
+   text:"朝霞将棋教室の代表。オンライン将棋道場オーテ！の共同代表でもあります。"}
+];
+function piece(s, big){
+  var eye = s.dark ? "#ffffff" : "#16261d", cheek = s.dark ? "rgba(255,225,77,.35)" : "rgba(208,38,27,.28)";
+  var p = {
+    glasses:'<g fill="none" stroke="#16261d" stroke-width="4"><circle cx="78" cy="118" r="17" fill="rgba(255,255,255,.55)"/><circle cx="122" cy="118" r="17" fill="rgba(255,255,255,.55)"/><path d="M95 118h10"/></g>',
+    beret:'<path d="M52 46c8-22 80-26 98-2 4 8-10 12-48 12s-54-2-50-10z" fill="#d0261b"/><rect x="97" y="18" width="6" height="12" rx="3" fill="#d0261b"/><g transform="rotate(35 160 150)"><rect x="150" y="118" width="12" height="54" rx="3" fill="#ffe14d" stroke="#16261d" stroke-width="3"/><path d="M150 172l6 14 6-14z" fill="#16261d"/></g>',
+    headphones:'<path d="M46 122c-4-66 112-66 108 0" fill="none" stroke="#c2457a" stroke-width="9" stroke-linecap="round"/><rect x="34" y="106" width="22" height="38" rx="10" fill="#c2457a"/><rect x="144" y="106" width="22" height="38" rx="10" fill="#c2457a"/><path d="M48 140c0 26 20 30 38 30" fill="none" stroke="#c2457a" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="170" r="7" fill="#16261d"/>',
+    clapper:'<g transform="rotate(-10 100 40)"><rect x="58" y="34" width="84" height="22" rx="3" fill="#16261d"/><path d="M66 34l10 22M84 34l10 22M102 34l10 22M120 34l10 22" stroke="#fff" stroke-width="6"/><rect x="58" y="20" width="84" height="12" rx="3" fill="#16261d" transform="rotate(-12 58 32)"/></g>',
+    shades:'<path d="M56 108h88v14c0 12-10 18-20 18s-18-6-20-16h-8c-2 10-10 16-20 16s-20-6-20-18z" fill="#0b0d12" stroke="#ffe14d" stroke-width="3"/><path d="M112 24l-16 26h14l-8 22 26-32h-15z" fill="#ffe14d" stroke="#191c24" stroke-width="3" stroke-linejoin="round"/>',
+    hachimaki:'<path d="M44 92h112v16H44z" fill="#fff" stroke="#16261d" stroke-width="3"/><circle cx="100" cy="100" r="6" fill="#d0261b"/><path d="M156 96l22-10-6 16 10 12-26-6z" fill="#fff" stroke="#16261d" stroke-width="3" stroke-linejoin="round"/>',
+    fan:'<g transform="rotate(18 158 160)"><path d="M158 176l-34-44a56 56 0 0 1 68 0z" fill="#fff" stroke="#16261d" stroke-width="3" stroke-linejoin="round"/><path d="M158 176l-18-50M158 176V124M158 176l18-50" stroke="#9478cf" stroke-width="3"/><circle cx="158" cy="176" r="5" fill="#16261d"/></g>',
+    to:''
+  }[s.prop] || "";
+  var eyes = s.prop === "shades" ? "" :
+    '<circle cx="78" cy="118" r="7" fill="' + eye + '"/><circle cx="122" cy="118" r="7" fill="' + eye + '"/><circle cx="80" cy="115" r="2.4" fill="#fff"/><circle cx="124" cy="115" r="2.4" fill="#fff"/>';
+  var kanjiY = (s.prop === "beret" || s.prop === "clapper") ? 92 : (s.prop === "hachimaki" ? 80 : 84);
+  return '<svg viewBox="0 0 200 220" role="img" aria-label="' + s.name + 'のアイコン。将棋の駒の形"><g class="bob" style="transform-origin:100px 200px">' +
+    '<ellipse cx="100" cy="208" rx="62" ry="8" fill="rgba(0,0,0,.18)"/>' +
+    '<path d="M100 14 L150 44 L172 196 L28 196 L50 44 Z" fill="' + s.wood + '" stroke="' + s.edge + '" stroke-width="7" stroke-linejoin="round"/>' +
+    '<path d="M100 28 L141 52 L158 184" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>' +
+    '<text x="100" y="' + kanjiY + '" text-anchor="middle" font-family="Dela Gothic One, Hiragino Kaku Gothic ProN, sans-serif" font-size="' + (big ? 54 : 44) + '" fill="' + s.ink + '">' + s.kanji + '</text>' +
+    eyes +
+    '<circle cx="62" cy="140" r="10" fill="' + cheek + '"/><circle cx="138" cy="140" r="10" fill="' + cheek + '"/>' +
+    '<path d="M86 146q14 14 28 0" fill="none" stroke="' + eye + '" stroke-width="5" stroke-linecap="round"/>' +
+    p + '</g></svg>';
+}
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+document.getElementById("cards").innerHTML = STAFF.map(function(s){
+  return '<li class="card">' + piece(s) + '<span class="role">' + esc(s.role) + '</span><h3>' + esc(s.name) + '</h3><p>' + esc(s.text) +
+    (s.rank ? '<br><span class="rank">' + esc(s.rank) + '</span>' : '') + '</p></li>';
+}).join("");
+document.getElementById("mascot").innerHTML = piece({name:"トリビアくん", kanji:"と", wood:"#e9b949", edge:"#b98114", ink:"#d0261b", prop:"to"}, true);
+</script>
+</body>
+</html>
