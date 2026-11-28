@@ -153,8 +153,7 @@ var STAFF = [
    text:"配信と動画の声を担当。プロのナレーターで、いろいろと詳細は秘密。将棋は勉強中。"},
   {name:"シンセイ", role:"動画班", kanji:"映", wood:"#c9f0c1", edge:"#6fb35f", ink:"#1f4d1a", prop:"clapper",
    text:"棋士紹介動画などを作っている動画編集者。本業は……秘密。"},
-  {name:"ショート動画の
-天才X", role:"ショート動画", kanji:"Ｘ", wood:"#3a3f4d", edge:"#191c24", ink:"#ffe14d", prop:"shades", dark:true,
+  {name:"ショート動画の\n天才X", role:"ショート動画", kanji:"Ｘ", wood:"#3a3f4d", edge:"#191c24", ink:"#ffe14d", prop:"shades", dark:true,
    text:"将棋トリビアのショート動画担当。天才的なショート動画職人。正体は不明。"},
   {name:"リョウ", role:"学習動画", kanji:"詰", wood:"#ffc9a8", edge:"#e0875a", ink:"#7a2408", prop:"hachimaki",
    text:"詰将棋などの学習動画を作成。初段を目指すオンライン将棋道場オーテ！の共同代表。", rank:"アマチュア三段"},
@@ -176,8 +175,7 @@ function piece(s, big){
   var eyes = s.prop === "shades" ? "" :
     '<circle cx="78" cy="118" r="7" fill="' + eye + '"/><circle cx="122" cy="118" r="7" fill="' + eye + '"/><circle cx="80" cy="115" r="2.4" fill="#fff"/><circle cx="124" cy="115" r="2.4" fill="#fff"/>';
   var kanjiY = (s.prop === "beret" || s.prop === "clapper") ? 92 : (s.prop === "hachimaki" ? 80 : 84);
-  return '<svg viewBox="0 0 200 220" role="img" aria-label="' + s.name.replace(/
-/g, '') + 'のアイコン。将棋の駒の形"><g class="bob" style="transform-origin:100px 200px">' +
+  return '<svg viewBox="0 0 200 220" role="img" aria-label="' + s.name.replace(/\n/g, '') + 'のアイコン。将棋の駒の形"><g class="bob" style="transform-origin:100px 200px">' +
     '<ellipse cx="100" cy="208" rx="62" ry="8" fill="rgba(0,0,0,.18)"/>' +
     '<path d="M100 14 L150 44 L172 196 L28 196 L50 44 Z" fill="' + s.wood + '" stroke="' + s.edge + '" stroke-width="7" stroke-linejoin="round"/>' +
     '<path d="M100 28 L141 52 L158 184" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>' +
